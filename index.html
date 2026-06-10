@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Payor of Last Resort &amp; Title IV-E Braiding Navigator — Chapin Hall</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Montserrat stands in for Gotham (the brand display/logo face); EB Garamond stands in for Adobe Garamond.
+     Both Gotham and Adobe Garamond are licensed fonts and cannot be embedded here. To match the brand's own
+     sanctioned substitute exactly, set the sans stack to "Segoe UI" first (see --sans below). -->
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ============================================================
+     CHAPIN HALL BRAND TOKENS
+     Palette: Pantone 202C maroon, 294C navy, 2935C blue, 2925C sky.
+     Type: Gotham (→ Montserrat / Segoe UI) + Adobe Garamond (→ EB Garamond).
+     Signature: maroon section headers with an underline rule, as in the
+     brand guide; the "funding waterfall" gate sequence.
+     ============================================================ */
+  :root{
+    --maroon:#8b0021;        /* Pantone 202 C — primary brand */
+    --maroon-deep:#6e001a;
+    --maroon-soft:#8b002112;
+    --navy:#213368;          /* Pantone 294 C */
+    --navy-soft:#21336810;
+    --blue:#2a5caa;          /* Pantone 2935 C */
+    --sky:#1c9ad6;           /* Pantone 2925 C */
+    --sky-soft:#1c9ad618;
+
+    --ink:#1b2230;
+    --muted:#5b6573;
+    --ground:#f3f4f7;
+    --surface:#ffffff;
+    --surface-2:#f7f8fb;
+    --line:#dbe0e8;
+    --line-soft:#e9edf3;
+
+    --risk:#9a6a00;          /* functional alert = workbook "yellow cell" */
+    --risk-bg:#fbf3da;
+    --risk-line:#ecd9a4;
+
+    --radius:10px;
+    --shadow:0 1px 2px rgba(27,34,48,.06), 0 6px 20px rgba(27,34,48,.06);
+    --sans:"Montserrat","Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;
+    --serif:"EB Garamond","Adobe Garamond Pro",Garamond,Georgia,serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    background:var(--ground);color:var(--ink);
+    font-family:var(--sans);font-size:15px;line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:26px 22px 60px}
+
+  /* ---- Brand bar + header ---- */
+  .brandbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:22px}
+  .org{font-family:var(--sans);font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--maroon)}
+  .draft-ribbon{
+    display:inline-flex;align-items:center;gap:7px;font-family:var(--sans);
+    font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;
+    color:var(--risk);background:var(--risk-bg);border:1px solid var(--risk-line);
+    padding:4px 11px;border-radius:999px;
+  }
+  h1{
+    font-family:var(--sans);font-weight:300;font-size:clamp(27px,3.9vw,42px);
+    line-height:1.08;letter-spacing:-.005em;color:var(--maroon);margin:0 0 10px;
+  }
+  h1 b{font-weight:600}
+  .lede{font-family:var(--serif);font-size:18px;line-height:1.5;color:var(--ink);max-width:64ch;margin:0 0 20px}
+
+  .context{
+    background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--navy);
+    border-radius:var(--radius);padding:15px 17px;display:grid;gap:7px;
+    font-family:var(--serif);font-size:15px;color:var(--ink);box-shadow:var(--shadow);margin-bottom:26px;
+  }
+  .context .row{display:flex;gap:12px;align-items:flex-start}
+  .context .k{font-family:var(--sans);font-size:10.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--maroon);min-width:120px;padding-top:3px;flex:none}
+  .context b{font-weight:600}
+
+  /* ---- Section header (maroon + underline rule, per brand guide) ---- */
+  .section-head{
+    font-family:var(--sans);font-weight:600;font-size:13px;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--maroon);margin:0 0 16px;padding-bottom:8px;border-bottom:2px solid var(--maroon);
+  }
+
+  /* ---- Selector ---- */
+  .picker{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 18px 20px;box-shadow:var(--shadow);margin-bottom:26px}
+  .eyebrow{font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.11em;text-transform:uppercase;color:var(--maroon);display:block;margin-bottom:9px}
+  select{
+    font-family:var(--sans);font-size:16px;color:var(--ink);background:var(--surface-2);
+    border:1.5px solid var(--line);border-radius:8px;padding:11px 13px;width:100%;max-width:520px;cursor:pointer;appearance:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%235b6573' stroke-width='2.4'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 14px center;
+  }
+  select:focus-visible,button:focus-visible{outline:3px solid #2a5caa55;outline-offset:2px}
+  .descriptor{margin-top:14px;font-family:var(--serif);font-size:16px;color:var(--ink);max-width:78ch;display:none}
+  .descriptor.show{display:block}
+  .descriptor .tag{font-family:var(--sans);font-size:11px;font-weight:600;color:var(--maroon);letter-spacing:.07em;text-transform:uppercase}
+
+  /* ---- Two-column layout ---- */
+  .grid{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;align-items:start}
+
+  /* ---- Waterfall ---- */
+  .waterfall{display:grid;gap:14px}
+  .gate{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);padding:15px 16px;box-shadow:var(--shadow);transition:border-color .2s,opacity .2s,box-shadow .2s}
+  .gate.active{border-color:var(--blue);box-shadow:0 0 0 3px #2a5caa1f,var(--shadow)}
+  .gate.fell{opacity:.6}
+  .gate.resolved{border-color:var(--navy);background:var(--navy-soft)}
+  .gate.iv-e{border-left:4px solid var(--navy)}
+  .gate-head{display:flex;align-items:center;gap:11px}
+  .tabno{font-family:var(--sans);font-size:11.5px;font-weight:600;color:var(--navy);background:var(--navy-soft);border-radius:6px;padding:3px 8px;flex:none}
+  .payor-name{font-weight:600;font-size:15.5px;flex:1}
+  .badge{font-family:var(--sans);font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;padding:3px 9px;border-radius:999px;white-space:nowrap}
+  .badge.cover{color:var(--navy);background:var(--sky-soft)}
+  .badge.partial{color:var(--risk);background:var(--risk-bg);border:1px solid var(--risk-line)}
+  .badge.fell{color:var(--muted);background:#5b65730f}
+  .badge.is-source{color:#fff;background:var(--navy)}
+
+  .gate-body{margin-top:13px;display:none}
+  .gate.active .gate-body,.gate.resolved .gate-body{display:block}
+  .confirm-list{list-style:none;margin:0 0 4px;padding:0;display:grid;gap:9px}
+  .confirm-list li{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.42}
+  .confirm-list input[type=checkbox]{margin-top:2px;width:16px;height:16px;accent-color:var(--blue);flex:none;cursor:pointer}
+  .where{display:block;color:var(--muted);font-size:12.5px;margin-top:2px;font-style:italic;font-family:var(--serif)}
+  .gate-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}
+  button{font-family:var(--sans);font-size:13px;font-weight:600;border-radius:8px;padding:8px 14px;cursor:pointer;border:1.5px solid var(--line);background:var(--surface-2);color:var(--ink);transition:background .15s,border-color .15s,color .15s}
+  button:hover{border-color:var(--blue)}
+  button.fund{background:var(--maroon);border-color:var(--maroon);color:#fff}
+  button.fund:hover{background:var(--maroon-deep);border-color:var(--maroon-deep)}
+  button.fall:hover{border-color:var(--muted)}
+  .resolved-note{margin-top:12px;font-size:14px;color:var(--navy);font-weight:600}
+  .empty{font-family:var(--serif);color:var(--muted);font-size:16px;background:var(--surface);border:1px dashed var(--line);border-radius:var(--radius);padding:26px 20px;text-align:center}
+
+  /* ---- Outcome + braiding ---- */
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;margin-bottom:18px}
+  .panel-head{padding:13px 16px;border-bottom:1px solid var(--line-soft);font-family:var(--sans);font-weight:600;font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--maroon)}
+  .panel-body{padding:15px 16px}
+  .outcome-source{font-family:var(--serif);font-size:25px;font-weight:600;line-height:1.12;color:var(--navy);margin:2px 0 5px}
+  .outcome-source.pending{color:var(--muted);font-size:16px;font-weight:400}
+  .outcome-sub{font-family:var(--serif);font-size:14.5px;color:var(--muted)}
+  .risk-box{background:var(--risk-bg);border:1px solid var(--risk-line);border-radius:8px;padding:11px 13px;font-size:13px;color:#6b4e0a;margin:12px 0 4px;line-height:1.45}
+  .risk-box b{color:var(--risk)}
+  .braid-intro{font-family:var(--serif);font-size:14.5px;color:var(--ink);margin:0 0 10px;line-height:1.5}
+  .braid-group summary{cursor:pointer;font-weight:600;font-size:13.5px;padding:9px 0;list-style:none;display:flex;align-items:center;gap:8px;border-top:1px solid var(--line-soft)}
+  .braid-group summary::-webkit-details-marker{display:none}
+  .braid-group summary .chev{color:var(--blue);transition:transform .2s;font-size:11px}
+  .braid-group[open] summary .chev{transform:rotate(90deg)}
+  .braid-group ul{margin:2px 0 12px;padding-left:18px;display:grid;gap:5px;font-size:13.5px;color:var(--ink);line-height:1.42}
+  .braid-group ul li::marker{color:var(--blue)}
+
+  /* ---- Footer ---- */
+  footer{margin-top:34px;border-top:2px solid var(--maroon);padding-top:18px;font-size:13px;color:var(--muted);display:grid;gap:9px;font-family:var(--serif)}
+  footer b{color:var(--ink);font-family:var(--sans);font-weight:600;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+
+  @media (max-width:860px){
+    .grid{grid-template-columns:1fr;gap:22px}
+    .context .row{flex-direction:column;gap:1px}
+    .context .k{min-width:0}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <!-- ============================================================
+         LOGO SLOT — replace the .org text line below with Chapin Hall's
+         official logo asset (SVG/PNG) from the internal site "The Hall".
+         Maintain clear space = one circle either side at 25% of the
+         shield size. Do NOT recreate, recolor, or distort the shield mark;
+         this build intentionally uses a text wordline only.
+         ============================================================ -->
+    <div class="brandbar">
+      <span class="org">Chapin Hall</span>
+      <span class="draft-ribbon">● Draft for SME &amp; field review</span>
+    </div>
+
+    <h1>Payor of Last Resort &amp;<br><b>Title IV-E Braiding Navigator</b></h1>
+    <p class="lede">Pick an evidence-based practice, then work down the funding sources in order. The service falls through each payor until one covers it and you can confirm eligibility. Title IV-E is the last gate. Throughout, IV-E administrative and training costs can still be braided.</p>
+
+    <div class="context">
+      <div class="row"><span class="k">Scope</span><span>Built against the current <b>California Title IV-E Prevention Menu of Evidence-Based Practices</b>. Covers only EBP activities that crosswalk to IV-E-allowable activities.</span></div>
+      <div class="row"><span class="k">Companion to</span><span>The <b>Payor of Last Resort Guidance</b>. Use the two together.</span></div>
+      <div class="row"><span class="k">What this is</span><span><b>Decision support, not a determination.</b> Confirm pathways with your county fiscal lead, the PSC Handbook, and where disallowance risk exists, your state auditor and ACF regional office.</span></div>
+      <div class="row"><span class="k">Privacy</span><span>Enter <b>no</b> client- or case-identifying information. This tool takes none and stores none.</span></div>
+    </div>
+  </header>
+
+  <div class="picker">
+    <span class="eyebrow">Step 1 — Select the EBP / service</span>
+    <select id="ebp" aria-label="Select an evidence-based practice">
+      <option value="">Choose an evidence-based practice…</option>
+    </select>
+    <div class="descriptor" id="descriptor"></div>
+  </div>
+
+  <div class="grid">
+    <section>
+      <p class="section-head">Step 2 — Funding waterfall</p>
+      <div class="waterfall" id="waterfall">
+        <div class="empty">Select an EBP above to build its funding waterfall.</div>
+      </div>
+    </section>
+
+    <aside>
+      <p class="section-head">Outcome &amp; IV-E braiding</p>
+      <div class="panel">
+        <div class="panel-head">Service funding source</div>
+        <div class="panel-body">
+          <div class="outcome-source pending" id="outcomeSource">No EBP selected yet.</div>
+          <div class="outcome-sub" id="outcomeSub"></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">Title IV-E administrative &amp; training braiding</div>
+        <div class="panel-body">
+          <p class="braid-intro">No matter which payor funds the <b>service</b>, these IV-E admin and training activities can still be claimed when properly documented and allocated.</p>
+          <div class="risk-box" id="riskBox"><b>Double-claiming risk.</b> The same activity cannot be claimed to both the service payor and IV-E. Where the service payor also covers an admin or training category below, isolate the IV-E portion before claiming.</div>
+          <details class="braid-group" id="g-genadmin"><summary><span class="chev">▸</span>General administrative</summary><ul></ul></details>
+          <details class="braid-group" id="g-childadmin"><summary><span class="chev">▸</span>Child-specific administrative</summary><ul></ul></details>
+          <details class="braid-group" id="g-training"><summary><span class="chev">▸</span>Training</summary><ul></ul></details>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <footer>
+    <div><b>Authority</b> Child Welfare Policy Manual; Title IV-E 8.6C.1 (allowable administrative &amp; training costs); Social Security Act §§471(e)(4)(A) and 474(a)(6)(B).</div>
+    <div><b>Maintenance</b> Data layer reflects the April 2026 draft workbook. Coverage, gate logic, and allowable-activity lists need a named owner and an update cadence tied to clearinghouse and PSC Handbook changes.</div>
+    <div><b>Reuse</b> All coverage and gate content lives in the <code>DATA</code> object in this file's script. Swap it to port the tool to another state's menu and payor mix.</div>
+  </footer>
+</div>
+
+<script>
+/* ============================================================
+   DATA LAYER  — swap this block to retarget another state.
+   Source: "Admin and Training Claiming by Payor and EBP" (April 2026 draft).
+   ============================================================ */
+const DATA = {
+  payors: [
+    { id:"mc-cmhp",  tab:1, name:"Medi-Cal CMHP", confirm:[
+        { what:"Child is Medi-Cal eligible within a CMHP, including medical necessity.", where:"County human services / social services office for Medi-Cal eligibility." },
+        { what:"A Medi-Cal certified provider with current capacity exists.", where:"Medi-Cal certified provider roster + capacity tracking (local)." }
+      ], onFund:"Medi-Cal (CMHP) funds the service." },
+    { id:"mc-smhs",  tab:2, name:"Medi-Cal SMHS BH-CONNECT", confirm:[
+        { what:"Child is Medi-Cal eligible.", where:"County human services / social services office for Medi-Cal eligibility." },
+        { what:"A Medi-Cal certified provider with current capacity exists.", where:"Medi-Cal certified provider roster + capacity tracking (local)." }
+      ], onFund:"Medi-Cal (SMHS BH-CONNECT) funds the service." },
+    { id:"cbcap",    tab:3, name:"CBCAP / CAPIT / PSSF", confirm:[
+        { what:"Payor/program eligibility applies for this client and service in your county.", where:"County OCAP-approved CBCAP/CAPIT/PSSF application or expenditure plan and program rules." },
+        { what:"Provider authorization/contracting and current capacity confirmed.", where:"Provider authorization/contracting + capacity tracking (local)." }
+      ], onFund:"CBCAP, CAPIT, or PSSF funds the service." },
+    { id:"calworks", tab:4, name:"CalWORKs HVP", confirm:[
+        { what:"Child is CalWORKs eligible.", where:"County CalWORKs HVP plan/contract." },
+        { what:"Family is eligible under CalWORKs HVP rules.", where:"CDSS HVP guidance and selected model requirements." }
+      ], onFund:"CalWORKs HVP funds the service." },
+    { id:"miechv",   tab:5, name:"MIECHV / CHVP", confirm:[
+        { what:"Child is MIECHV/CHVP eligible.", where:"County eligibility determination for MIECHV/CHVP." },
+        { what:"A MIECHV/CHVP certified provider with current capacity exists.", where:"MIECHV/CHVP certified provider roster + capacity tracking (local)." }
+      ], onFund:"MIECHV/CHVP funds the service." },
+    { id:"iv-e",     tab:6, name:"Title IV-E Prevention", terminal:true, confirm:[
+        { what:"Child is eligible as a Title IV-E prevention candidate.", where:"County case record using approved candidacy criteria; CARES." },
+        { what:"The EBP is included in the child's prevention plan (Family Well-Being Plan), approved by a qualified individual.", where:"Family Well-Being Plan documentation." },
+        { what:"No other funding source is available for the service (payor of last resort).", where:"Case/billing record showing other funding sources were reviewed and are unavailable." }
+      ], onFund:"Title IV-E funds the service.", cite:"SSA §§471(e)(4)(A) & 474(a)(6)(B)." }
+  ],
+
+  ebps: [
+    { id:"mi",  name:"Motivational Interviewing (MI)",
+      desc:"A collaborative, strengths-based approach to engaging individuals and supporting behavior change; helps people resolve ambivalence and strengthen commitment toward self-directed change.",
+      gates:["mc-cmhp","iv-e"] },
+    { id:"fft", name:"Functional Family Therapy (FFT)",
+      desc:"A short-term prevention program for at-risk youth (ages 11–18) and their families referred for behavioral or emotional problems, addressing risk and protective factors.",
+      gates:["mc-cmhp","mc-smhs","iv-e"] },
+    { id:"mst", name:"Multisystemic Therapy (MST)",
+      desc:"An intensive treatment for youth (ages 12–17) delivered across settings; aims to promote prosocial behavior and reduce out-of-home placement, mental health symptoms, and substance use.",
+      gates:["mc-smhs","iv-e"] },
+    { id:"bsft",name:"Brief Strategic Family Therapy (BSFT)",
+      desc:"A structured family-systems approach for families with children/adolescents (6–17) who display or are at risk for problem behaviors, including substance use and conduct problems.",
+      gates:["mc-cmhp","iv-e"] },
+    { id:"pcit",name:"Parent-Child Interaction Therapy (PCIT)",
+      desc:"An intensive treatment for children aged 2–7 and their caregivers; reduces externalizing behavior problems, enhances positive parenting, and strengthens the parent-child relationship.",
+      gates:["mc-cmhp","mc-smhs","cbcap","iv-e"] },
+    { id:"hfa", name:"Healthy Families America (HFA)",
+      desc:"A nationally accredited home visiting program for new and expectant families with children at risk for maltreatment or adverse childhood experiences.",
+      gates:["cbcap","calworks","miechv","iv-e"] },
+    { id:"pat", name:"Parents As Teachers (PAT)",
+      desc:"A home visiting parent-education program that builds parent knowledge of early childhood development and parenting practices to prevent maltreatment.",
+      gates:["cbcap","calworks","iv-e"] },
+    { id:"nfp", name:"Nurse Family Partnership (NFP)",
+      desc:"A nurse-delivered home visiting program serving young, first-time, low-income mothers from early pregnancy until the child turns two.",
+      gates:["calworks","miechv","iv-e"] },
+    { id:"hb",  name:"Homebuilders",
+      desc:"Intensive in-home counseling, skill-building, and support for families with children (0–18) at imminent risk of out-of-home placement or unable to reunify without intensive services.",
+      gates:["mc-cmhp","iv-e"], partial:{"mc-cmhp":"Medi-Cal may partially cover; confirm scope before relying on it."} },
+    { id:"fcu", name:"Family Check-Up",
+      desc:"Improves parenting and family management through an initial assessment, feedback, and tailored follow-up; aims to improve emotional, behavioral, and academic child outcomes.",
+      gates:["iv-e"] }
+  ],
+
+  braid: {
+    genadmin:[
+      "Develop processes/procedures to establish and implement prevention services",
+      "IV-E prevention FFPS policy development",
+      "IV-E prevention FFPS program management (strategic planning, coordination)",
+      "Participation in IV-E prevention FFPS continuous quality improvement",
+      "FFPS-specific data collection, tracking, and reporting on reach and capacity",
+      "Outreach to engage potentially eligible families in prevention services"
+    ],
+    childadmin:[
+      "FFPS eligibility case staffing or MDT focused on the child's eligibility",
+      "Conducting candidacy determination and requesting candidacy approval (CARES)",
+      "Case-specific engagement after candidacy approval",
+      "Case-specific referrals tied to the prevention plan",
+      "Developing, monitoring, and coordinating Family Well-Being Plans",
+      "Coordination with CPS, BH providers, schools, housing, public health for the case",
+      "Peer navigation support to encourage participation",
+      "Time engaging candidates who do not participate in services",
+      "Monitoring service engagement; determining if services remain appropriate",
+      "Case-specific risk/safety assessment for ongoing FFPS compliance",
+      "Case documentation for IV-E claiming; addressing family-specific barriers",
+      "Continued-eligibility review and redeterminations",
+      "Case-level fidelity review and corrective actions",
+      "Transportation to the EBP and to eligibility-related admin visits",
+      "Child care and concrete supports enabling caregiver participation",
+      "Billing/invoicing process and payor-of-last-resort determination"
+    ],
+    training:[
+      "Training connected to rigorous evaluation of the EBP",
+      "Training on EBPs; boosters required by the model developer or accrediting body",
+      "Training on fidelity and outcomes monitoring of EBPs",
+      "CARES training on documentation and data systems tied to IV-E/FFPS",
+      "Trauma-informed practice training",
+      "Safety and risk assessment training",
+      "Training for IV-E agency employees on FFPS case management",
+      "Training on the Family Well-Being / Child-Specific Prevention Plan",
+      "Training for CBO staff related to their IV-E/FFPS functions"
+    ]
+  }
+};
+
+/* ============================================================
+   STATE + RENDER
+   ============================================================ */
+let state = { ebpId:"", decisions:{} };
+
+const $ = s => document.querySelector(s);
+const payorById = id => DATA.payors.find(p => p.id === id);
+const ebpById = id => DATA.ebps.find(e => e.id === id);
+
+function init(){
+  const sel = $("#ebp");
+  DATA.ebps.forEach(e=>{
+    const o=document.createElement("option"); o.value=e.id; o.textContent=e.name; sel.appendChild(o);
+  });
+  sel.addEventListener("change", e=>{ state={ebpId:e.target.value, decisions:{}}; render(); });
+  fillBraid("#g-genadmin ul", DATA.braid.genadmin);
+  fillBraid("#g-childadmin ul", DATA.braid.childadmin);
+  fillBraid("#g-training ul", DATA.braid.training);
+  render();
+}
+function fillBraid(sel, items){
+  const ul=$(sel); ul.innerHTML="";
+  items.forEach(t=>{ const li=document.createElement("li"); li.textContent=t; ul.appendChild(li); });
+}
+
+function computeWalk(ebp){
+  const gates = ebp.gates.map(payorById);
+  let resolvedIdx = gates.findIndex(g => state.decisions[g.id]==="fund");
+  let activeIdx = -1;
+  if(resolvedIdx === -1){
+    activeIdx = gates.findIndex(g => state.decisions[g.id] !== "fall");
+  }
+  return { gates, resolvedIdx, activeIdx };
+}
+
+function render(){
+  const wf = $("#waterfall");
+  const desc = $("#descriptor");
+  if(!state.ebpId){
+    wf.innerHTML = '<div class="empty">Select an EBP above to build its funding waterfall.</div>';
+    desc.className="descriptor"; desc.innerHTML="";
+    setOutcome(null); return;
+  }
+  const ebp = ebpById(state.ebpId);
+  desc.className="descriptor show";
+  desc.innerHTML = `<span class="tag">${ebp.name}</span><br>${ebp.desc}`;
+
+  const { gates, resolvedIdx, activeIdx } = computeWalk(ebp);
+  wf.innerHTML="";
+
+  gates.forEach((p, i)=>{
+    const card=document.createElement("div");
+    let cls="gate";
+    if(p.terminal) cls+=" iv-e";
+    const decided = state.decisions[p.id];
+    const isResolved = resolvedIdx===i;
+    const isActive = activeIdx===i && resolvedIdx===-1;
+    const isFell = decided==="fall";
+    if(isResolved) cls+=" resolved";
+    else if(isFell) cls+=" fell";
+    else if(isActive) cls+=" active";
+    card.className=cls;
+
+    const partial = ebp.partial && ebp.partial[p.id];
+    let badge;
+    if(isResolved) badge=`<span class="badge is-source">Funds the service</span>`;
+    else if(isFell) badge=`<span class="badge fell">Fell through</span>`;
+    else if(partial) badge=`<span class="badge partial">Partial — confirm</span>`;
+    else badge=`<span class="badge cover">Covers this EBP</span>`;
+
+    let body="";
+    if(isActive || isResolved){
+      const items = p.confirm.map((c,ci)=>`
+        <li><input type="checkbox" id="${p.id}-c${ci}" ${isResolved?"checked disabled":""}>
+          <label for="${p.id}-c${ci}">${c.what}<span class="where">↳ ${c.where}</span></label></li>`).join("");
+      const fundLabel = p.terminal ? "All confirmed — IV-E funds it" : "Confirmed — fund here";
+      let actions="";
+      if(isResolved){
+        actions = `<div class="resolved-note">✓ ${p.onFund}${p.cite?` <span style="color:var(--muted);font-weight:400">(${p.cite})</span>`:""}</div>
+                   <div class="gate-actions"><button class="reopen" data-p="${p.id}">Reopen</button></div>`;
+      } else {
+        const fallBtn = p.terminal ? "" : `<button class="fall" data-p="${p.id}">Not available — fall through</button>`;
+        actions = `<div class="gate-actions">
+            <button class="fund" data-p="${p.id}">${fundLabel}</button>${fallBtn}</div>`;
+      }
+      body = `<div class="gate-body"><ul class="confirm-list">${items}</ul>
+        ${partial?`<div class="risk-box" style="margin:4px 0 10px"><b>Partial coverage.</b> ${partial}</div>`:""}
+        ${actions}</div>`;
+    }
+
+    card.innerHTML = `<div class="gate-head"><span class="tabno">Tab ${p.tab}</span>
+        <span class="payor-name">${p.name}</span>${badge}</div>${body}`;
+    wf.appendChild(card);
+  });
+
+  wf.querySelectorAll("button.fund").forEach(b=>b.addEventListener("click",()=>{ state.decisions[b.dataset.p]="fund"; render(); }));
+  wf.querySelectorAll("button.fall").forEach(b=>b.addEventListener("click",()=>{ state.decisions[b.dataset.p]="fall"; render(); }));
+  wf.querySelectorAll("button.reopen").forEach(b=>b.addEventListener("click",()=>{ delete state.decisions[b.dataset.p]; render(); }));
+
+  setOutcome(resolvedIdx>=0 ? gates[resolvedIdx] : null, ebp);
+}
+
+function setOutcome(payor, ebp){
+  const src=$("#outcomeSource"), sub=$("#outcomeSub");
+  if(!payor){
+    src.className="outcome-source pending";
+    src.textContent = ebp ? "Work down the gates to resolve the service funding source." : "No EBP selected yet.";
+    sub.textContent = "";
+    $("#riskBox").style.display = ebp ? "block" : "none";
+    return;
+  }
+  src.className="outcome-source";
+  src.textContent = payor.name;
+  if(payor.terminal){
+    sub.textContent = "Other payors were reviewed and ruled out. IV-E is payor of last resort for the service.";
+  } else {
+    sub.textContent = "IV-E does not fund the service here, but IV-E admin and training can still be braided below.";
+  }
+  $("#riskBox").style.display="block";
+}
+
+init();
+</script>
+</body>
+</html>
